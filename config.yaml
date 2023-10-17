@@ -1,0 +1,52 @@
+modules_to_run: 
+#- PERSON_DETECTOR_TORCH  # Torch
+#- PERSON_DETECTOR_TRT    # TRT
+#- GENDER_DETECTOR_TORCH  # Torch
+- GENDER_DETECTOR_TRT     # TRT
+- BYTE_TRACKER            # tracker
+
+skill_args:
+  yolov5:
+    img_size: 640
+    conf_thres: 0.45
+    iou_thres: 0.45
+  byte_track:
+    input_image_size: (512, 512) 
+    output_image_size: (512, 512)
+    img_size: 640
+    track_thresh: 0.15
+    track_buffer: 100 # previous value = 90
+    match_thresh: 0.9
+    min-box-area: 1
+    mot20: False
+  deep_sort:
+    min_conf_thresh: 0.3
+    max_nms_iou: 1.0
+    max_cosine_dist: 0.2
+    nn_budget: 10 
+    use_cuda: True
+    image_size: 512
+
+model_paths:
+  person_detector: "./weights/yolov5s-kd-v5x-crowdhuman-adlytic-gender-22-Feb-2022.pt"
+
+  gender_detector: "./weights/yolov5s-kd-v5x-crowdhuman-adlytic-gender-22-Feb-2022.pt"
+  gender_detector_trt: "./weights/yolov5s-kd-v5x-crowdhuman-adlytic-gender-22-Feb-2022-640.engine"
+
+  #deep_sort_tracker: "./modules/trackers/DeepSort/deepsort_base_vRepo.t7"
+  
+cameras_to_process:
+  validation_cameras: ['5']
+
+video_paths:
+  disk_folder_path: "/opt/disk_videos/"
+
+age_threshold_paths:
+  avg_age_height_values: "./threshold_files/age_height_values.npy"
+
+data_poster_time_delay:
+  #heatmap_delay: 10800 # 3 hours
+  #dwelltime_delay: 3600 # 1 hour
+
+  heatmap_delay: 40 # 5 mins(300)
+  dwelltime_delay: 21 # 1 min(60)
